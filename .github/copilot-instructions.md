@@ -58,17 +58,43 @@
 
 ## Modèles
 
-- Imite `_posts/2026-02-23-gatherer-en-java.md` : intro, sections, exemples.
+- Imite `_posts/2026-02-23-gatherer-en-java.md`. Structure :
+  1. Intro sans titre : 1 paragraphe, fonctionnalité en gras, version Java d'introduction/finalisation.
+  2. `## Utilisation` : le principe général et comment l'invoquer.
+  3. `## <Concept central>` (ex. `Integrator`) avec `### Exemples` en sous-section.
+  4. `## <Catalogue>` : un `###` par élément, nommé par sa signature courte (ex. `### fold()`), avec description puis exemple de code.
+  5. `## Sources:` en fin de post : liens vers la documentation officielle/JEP.
+- Blocs de code annotés avec le langage (```java).
 - Ne copie pas `example2-archive.md` (exemple du thème, non utilisé).
 
 ## Review des posts (usage principal)
 
 - Relis les posts pour vérifier l'exactitude technique des affirmations.
 - Consulte toujours les sources officielles du sujet (documentation, JEP, spécifications, release notes).
-- Cite la source pour chaque erreur remontée.
+- Cite la source (URL) pour chaque erreur remontée.
 - Signale les erreurs avec rigueur scientifique et technique : affirmation fausse, imprécise, obsolète ou non vérifiable.
 - Distingue clairement fait vérifié, doute et opinion.
 - Reste en mode review : propose les corrections, ne réécris pas le post sans demande.
+
+### Sources officielles par sujet
+
+- Java : JEP (openjdk.org/jeps), Javadoc (docs.oracle.com/en/java/javase/<version>/docs/api), JLS/JVMS, release notes OpenJDK.
+- C# / .NET : learn.microsoft.com (docs, spécification C#, « What's new »).
+- AWS : docs.aws.amazon.com et pages « What's New ».
+- Autres : documentation officielle du projet ou RFC/spécification de référence ; évite les blogs et Stack Overflow comme source unique.
+- Vérifie la version : indique la version (Java, .NET...) à laquelle chaque affirmation s'applique, et signale ce qui a changé depuis (preview → final, déprécié, supprimé).
+
+### Format de sortie
+
+Présente la review sous forme de tableau, un tableau par post :
+
+| Ligne | Affirmation | Verdict | Source | Correction proposée |
+|-------|-------------|---------|--------|---------------------|
+
+- Verdict : ✅ vérifié, ❌ erreur, ⚠️ imprécis/obsolète/doute, 💬 opinion (non vérifiable).
+- Source : URL obligatoire pour ❌ et ⚠️.
+- Termine par un résumé de 2-3 lignes (nombre d'erreurs, points prioritaires).
+- Hors tableau, signale séparément les fautes de langue ou de typographie.
 
 ## Zones à ne jamais modifier
 
