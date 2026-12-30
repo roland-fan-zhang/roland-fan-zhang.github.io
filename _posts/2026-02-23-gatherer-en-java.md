@@ -41,17 +41,17 @@ Pour ignorer un Stream parallèle, on utilisera `Gatherer.ofSequential()`.
 Avec l'opération intermédiaire `map()`:
 ```java
 var list = Stream.of("foo", "bar", "baz")
-        .map(String::toUpperCase)
-        .toList();
+  .map(String::toUpperCase)
+  .toList();
 IO.println(list);
 ```
 L'équivalent avec un `Gatherer`:
 ```java
 var list = Stream.of("foo", "bar", "baz")
-        .gather(Gatherer.of((state, element, downstream) -> {
-            downstream.push(element.toUpperCase());
-            return true;
-        })).toList();
+  .gather(Gatherer.of((state, element, downstream) -> {
+    downstream.push(element.toUpperCase());
+    return true;
+  })).toList();
 IO.println(list);
 ```
 ```shell
@@ -65,9 +65,9 @@ La classe factory `Gatherers` contient cinq méthodes prêt à l’emploi.
 ### fold()
 ```java
 var list = Stream.of("foo", "bar", "baz")
-        .gather(Gatherers.fold(
-            () -> "", (s1, s2) -> s1 + s2))
-        .toList();
+  .gather(Gatherers.fold(
+    () -> "", (s1, s2) -> s1 + s2))
+  .toList();
 IO.println(list);
 ```
 
@@ -79,9 +79,9 @@ IO.println(list);
 
 ```java
 var list = Stream.of(1, 2, 3, 4, 5, 6, 7, 8, 9)
-        .gather(Gatherers.scan(
-                () -> "", (scanned, element) -> scanned + element))
-        .toList();
+  .gather(Gatherers.scan(
+    () -> "", (scanned, element) -> scanned + element))
+  .toList();
 IO.println(list);
 ```
 
@@ -103,8 +103,8 @@ IO.println(list);
 
 ```java
 var list = Stream.of(1, 2, 3, 4, 5, 6, 7, 8, 9)
-        .gather(Gatherers.windowFixed(3))
-        .toList();
+  .gather(Gatherers.windowFixed(3))
+  .toList();
 IO.println(list);
 ```
 
@@ -116,8 +116,8 @@ IO.println(list);
 
 ```java
 var list = Stream.of(1, 2, 3, 4, 5, 6, 7, 8, 9)
-        .gather(Gatherers.windowSliding(3))
-        .toList();
+  .gather(Gatherers.windowSliding(3))
+  .toList();
 IO.println(list);
 ```
 
