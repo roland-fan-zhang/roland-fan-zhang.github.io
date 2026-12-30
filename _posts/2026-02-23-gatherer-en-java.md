@@ -91,13 +91,29 @@ IO.println(list);
 
 ### mapConcurrent()
 
-```java
+Applique une fonction à chaque élément de manière concurrente avec des
+threads virtuels, dans la limite du nombre passé en premier paramètre.
+L'ordre des éléments est conservé.
 
+```java
+var list = Stream.of("foo", "bar", "baz")
+  .gather(Gatherers.mapConcurrent(3, element -> {
+    try {
+      Thread.sleep(1000);
+    } catch (InterruptedException _) {
+      
+    }
+    return element.toUpperCase();
+  }))
+  .toList();
+IO.println(list);
 ```
 
 ```shell
-
+[FOO, BAR, BAZ]
 ```
+
+Ici, le traitement prend environ 1 seconde au lieu de 3 avec un `map()` séquentiel.
 
 ### windowFixed()
 
